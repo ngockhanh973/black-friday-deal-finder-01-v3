@@ -89,6 +89,7 @@ export function detailHtml(deal,elevator){
   if(!deal)return'<p class="empty">That deal is not on the board. <a href="#/">Back to all deals</a>.</p>';
   const pct=discountPercent(deal);
   const p=promoOf(deal);
+  const condText=(deal.note||"").trim()||(deal.cond||"").trim();
   const chips=[promoChip(deal)];
   if(deal.ship)chips.push('<span class="cond-chip">Free shipping</span>');
   if(deal.cond)chips.push('<span class="cond-chip">'+deal.cond+'</span>');
@@ -110,7 +111,7 @@ export function detailHtml(deal,elevator){
       evidenceRow(true,"Discount adds up",money(deal.usual)+' minus '+money(deal.sale)+' is '+pct+'% off — computed from the two prices.')+
       evidenceRow(deal.verdict!=="inflated","Verdict evidence",deal.evidence)+
       evidenceRow(true,"Promo kind",p.label+' — '+p.hint+(p.code?'. Code: '+p.code:'')+(deal.promo==="F"?', ends '+FLASH_END:'')+'.')+
-      evidenceRow(true,"Condition",deal.note)+
+      (condText?evidenceRow(true,"Condition",condText):"")+
       '</ul><p class="checked">Source: '+deal.source+'. Checked '+CHECK1+', re-checked '+CHECK2+'.</p></section>',
     rivalTable(deal),
     '<section class="history"><h2>Price Elevator — 90 days, in dollars</h2>'+elevator+
